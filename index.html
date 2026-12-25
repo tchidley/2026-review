@@ -1,0 +1,895 @@
+
+
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080706">
+
+<title>2026 | A Year of Ideas — Chemmy T</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #080706;
+    --gold: #d7ad55;
+    --gold-light: #f5d98d;
+    --gold-deep: #8b6427;
+    --white: #f3eee4;
+    --muted: #b8afa0;
+    --panel: rgba(255,255,255,0.035);
+    --border: rgba(215,173,85,0.19);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(215,173,85,0.10), transparent 42%),
+        var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(8,7,6,0.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.brand img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.brand span {
+    color: var(--gold-light);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--gold-light);
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 125px 20px 80px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-logo {
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 28px rgba(215,173,85,0.22));
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+    margin-bottom: 22px;
+}
+
+.gold {
+    background: linear-gradient(110deg, #8b6427, #f5d98d, #d7ad55, #fff0bb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 7px;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.button.primary {
+    background: linear-gradient(120deg, #8b6427, #d7ad55);
+    color: #100d08;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(215,173,85,0.22);
+}
+
+section {
+    padding: 105px 0;
+    scroll-margin-top: 75px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+.section-number {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.panel {
+    background: linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+}
+
+.panel:hover {
+    border-color: rgba(245,217,141,0.55);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.panel h3 {
+    color: var(--gold-light);
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.panel p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.highlight-list {
+    display: grid;
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.highlight {
+    border-left: 2px solid var(--gold);
+    padding-left: 14px;
+    color: var(--white);
+    font-size: 14px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.stat {
+    text-align: center;
+    padding: 25px 12px;
+}
+
+.stat strong {
+    display: block;
+    color: var(--gold-light);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card-number {
+    color: var(--gold);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid rgba(215,173,85,0.28);
+    color: var(--gold-light);
+    border-radius: 30px;
+    padding: 5px 11px;
+    font-size: 11px;
+    margin: 16px 5px 0 0;
+}
+
+.timeline {
+    max-width: 760px;
+    margin: auto;
+    border-left: 1px solid var(--gold-deep);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 38px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 8px;
+    width: 11px;
+    height: 11px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(215,173,85,0.6);
+}
+
+.timeline-item h3 {
+    color: var(--gold-light);
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.quote {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    padding: 50px 35px;
+}
+
+.quote-mark {
+    color: var(--gold);
+    font-size: 55px;
+    line-height: 1;
+}
+
+.quote h2 {
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.35;
+    margin: 15px 0;
+}
+
+.quote p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.project-links a {
+    color: var(--gold-light);
+    border-bottom: 1px solid rgba(215,173,85,0.4);
+    font-size: 13px;
+}
+
+.project-links a:hover {
+    color: white;
+}
+
+.final-section {
+    text-align: center;
+    padding-bottom: 120px;
+}
+
+.final-section img {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.final-section h2 {
+    font-size: clamp(35px, 6vw, 58px);
+    margin-bottom: 15px;
+}
+
+.final-section p {
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 28px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 800px) {
+    .nav-links {
+        gap: 12px;
+        font-size: 11px;
+    }
+
+    .about-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-logo {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav {
+        flex-direction: column;
+        padding: 12px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="#home" class="brand">
+            <img src="chemmy-t-logo.webp" alt="Chemmy T official logo">
+            <span>CHEMMY T</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#journey">Journey</a>
+            <a href="#projects">Projects</a>
+            <a href="#future">Looking Ahead</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content reveal">
+        <img class="hero-logo" src="chemmy-t-logo.webp" alt="Official Chemmy T logo">
+
+        <p class="eyebrow">A Personal Year in Review</p>
+
+        <h1>
+            2026<br>
+            <span class="gold">A Year of Ideas.</span>
+        </h1>
+
+        <p class="hero-description">
+            Chemistry, artificial intelligence, creative coding,
+            unexpected experiments, and the ideas that turned into projects.
+            A look back at a year of exploration and building.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#about" class="button primary">Explore the Year</a>
+            <a href="https://tchidley.github.io/index-copy.html" class="button">
+                Professional Portfolio
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <div class="section-heading reveal">
+            <p class="section-number">01 / THE BIG PICTURE</p>
+            <h2>A Year of <span class="gold">Exploration</span></h2>
+            <p>
+                One year, several disciplines, and plenty of ideas
+                that refused to stay on paper.
+            </p>
+        </div>
+
+        <div class="about-grid">
+            <div class="panel reveal">
+                <h3>Where Science Meets Technology</h3>
+                <p>
+                    My background in biochemistry and organic chemistry
+                    has always shaped how I approach problems. In 2026,
+                    that curiosity continued expanding into artificial
+                    intelligence, Python, computational chemistry,
+                    and interactive programming.
+                </p>
+                <br>
+                <p>
+                    What started as scientific exploration increasingly
+                    became an opportunity to build, experiment, design,
+                    and connect different areas of technology.
+                </p>
+            </div>
+
+            <div class="panel reveal">
+                <h3>The Themes of 2026</h3>
+                <div class="highlight-list">
+                    <div class="highlight">Chemistry and scientific research</div>
+                    <div class="highlight">Artificial intelligence and AI training</div>
+                    <div class="highlight">Python and creative programming</div>
+                    <div class="highlight">Interactive web experiences</div>
+                    <div class="highlight">Visual design and experimentation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+    <div class="container">
+        <div class="section-heading reveal">
+            <p class="section-number">02 / THE JOURNEY</p>
+            <h2>Different Paths. <span class="gold">One Direction.</span></h2>
+            <p>
+                A few of the areas that made this year interesting.
+            </p>
+        </div>
+
+        <div class="cards-grid">
+            <article class="panel card reveal">
+                <div class="card-number">01 — SCIENCE</div>
+                <h3>Chemistry & Research</h3>
+                <p>
+                    Building on an academic foundation in biochemistry,
+                    organic chemistry, and computational science.
+                    Continuing to explore how scientific knowledge
+                    connects with modern technology.
+                </p>
+                <span class="tag">Biochemistry</span>
+                <span class="tag">Organic Chemistry</span>
+                <span class="tag">Research</span>
+            </article>
+
+            <article class="panel card reveal">
+                <div class="card-number">02 — ARTIFICIAL INTELLIGENCE</div>
+                <h3>Working With AI</h3>
+                <p>
+                    Exploring AI systems through chemistry expertise,
+                    evaluation, training, and specialist work.
+                    An increasingly interesting intersection between
+                    scientific knowledge and machine intelligence.
+                </p>
+                <span class="tag">AI Training</span>
+                <span class="tag">Chemistry</span>
+                <span class="tag">Evaluation</span>
+            </article>
+
+            <article class="panel card reveal">
+                <div class="card-number">03 — PROGRAMMING</div>
+                <h3>Building With Code</h3>
+                <p>
+                    Developing interactive experiences and experimenting
+                    with Python, HTML, CSS, JavaScript, animations,
+                    and visual effects.
+                </p>
+                <span class="tag">Python</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">GitHub</span>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- CREATIVE PROJECTS -->
+<section id="projects">
+    <div class="container">
+        <div class="section-heading reveal">
+            <p class="section-number">03 / THE BUILDER'S CORNER</p>
+            <h2>Ideas Turned Into <span class="gold">Projects.</span></h2>
+            <p>
+                Not everything needs to begin with a practical purpose.
+                Sometimes the best way to learn is simply to build something.
+            </p>
+        </div>
+
+        <div class="cards-grid">
+
+            <article class="panel card reveal">
+                <div class="card-number">PROJECT 01</div>
+                <h3>Matrix Effect</h3>
+                <p>
+                    An interactive recreation of the iconic Matrix
+                    digital rain effect, featuring cascading green
+                    characters and a terminal-inspired visual experience.
+                </p>
+                <div class="project-links">
+                    <a href="https://github.com/tchidley/matrix-effect" target="_blank">
+                        View GitHub Repository →
+                    </a>
+                </div>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Animation</span>
+            </article>
+
+            <article class="panel card reveal">
+                <div class="card-number">PROJECT 02</div>
+                <h3>Interactive Pixel Painter</h3>
+                <p>
+                    A creative interactive experience featuring a
+                    responsive pixel grid, colourful lighting effects,
+                    cursor interaction, and a moving character.
+                </p>
+                <div class="project-links">
+                    <a href="https://tchidley.github.io/interactive-pixel-painter/" target="_blank">
+                        Launch Experience →
+                    </a>
+                    <a href="https://github.com/tchidley/interactive-pixel-painter" target="_blank">
+                        GitHub →
+                    </a>
+                </div>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Interactive Design</span>
+            </article>
+
+            <article class="panel card reveal">
+                <div class="card-number">PROJECT 03</div>
+                <h3>Lamborghini Interactive Experience</h3>
+                <p>
+                    An automotive-inspired interactive project exploring
+                    visual effects, lighting, engine interactions,
+                    and a dramatic portal experience.
+                </p>
+                <div class="project-links">
+                    <a href="https://tchidley.github.io/lamborghini-interactive-experience/" target="_blank">
+                        Launch Experience →
+                    </a>
+                </div>
+                <span class="tag">Creative Coding</span>
+                <span class="tag">Visual Effects</span>
+            </article>
+
+            <article class="panel card reveal">
+                <div class="card-number">PROJECT 04</div>
+                <h3>Computational Chemistry & AI Resources</h3>
+                <p>
+                    A growing collection of scientific software,
+                    computational chemistry tools, Python libraries,
+                    AI resources, databases, and research references.
+                </p>
+                <div class="project-links">
+                    <a href="https://github.com/tchidley/Computational-Chemistry-AI-Resources" target="_blank">
+                        Explore the Library →
+                    </a>
+                </div>
+                <span class="tag">Chemistry</span>
+                <span class="tag">Python</span>
+                <span class="tag">AI</span>
+            </article>
+
+            <article class="panel card reveal">
+                <div class="card-number">PROJECT 05</div>
+                <h3>Chemmy Tables</h3>
+                <p>
+                    A creative business project focused on custom wood
+                    and epoxy resin table designs, combining craftsmanship
+                    with visual presentation and web design.
+                </p>
+                <div class="project-links">
+                    <a href="https://github.com/tchidley/chemmy-tables-website-design" target="_blank">
+                        View Website Project →
+                    </a>
+                    <a href="mailto:chemmytables@gmail.com">
+                        Contact Chemmy Tables →
+                    </a>
+                </div>
+                <span class="tag">Design</span>
+                <span class="tag">Wood & Resin</span>
+            </article>
+
+            <article class="panel card reveal">
+                <div class="card-number">PROJECT 06</div>
+                <h3>Creative Experiments</h3>
+                <p>
+                    Exploring visual concepts, glowing portals,
+                    3D-inspired logos, graphics, animations,
+                    and interactive ideas through code.
+                </p>
+                <span class="tag">Python</span>
+                <span class="tag">Graphics</span>
+                <span class="tag">Experimentation</span>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+    <div class="container">
+        <div class="section-heading reveal">
+            <p class="section-number">04 / LOOKING BACK</p>
+            <h2>The Year in <span class="gold">Perspective.</span></h2>
+            <p>
+                A snapshot of the different directions that came together.
+            </p>
+        </div>
+
+        <div class="timeline reveal">
+            <div class="timeline-item">
+                <h3>Scientific Foundations</h3>
+                <p>
+                    Continuing to draw on years of academic experience
+                    in biochemistry, organic chemistry, and research.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Artificial Intelligence</h3>
+                <p>
+                    Expanding into AI-related work and exploring
+                    the role of subject-matter expertise in AI systems.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Creative Programming</h3>
+                <p>
+                    Turning ideas into interactive projects,
+                    experimenting with code, animation, and design.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Building an Online Portfolio</h3>
+                <p>
+                    Bringing research, technical projects, creative
+                    experiments, and professional work together
+                    through GitHub.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REFLECTION -->
+<section>
+    <div class="container">
+        <div class="panel quote reveal">
+            <div class="quote-mark">“</div>
+            <h2>
+                Curiosity is what connects
+                <span class="gold">everything.</span>
+            </h2>
+            <p>
+                From chemistry to artificial intelligence,
+                from scientific research to creative coding,
+                the most interesting discoveries often happen
+                where different disciplines meet.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future" class="final-section">
+    <div class="container reveal">
+        <img src="chemmy-t-logo.webp" alt="Chemmy T official logo">
+
+        <p class="eyebrow">05 / THE NEXT CHAPTER</p>
+
+        <h2>
+            What's Next?<br>
+            <span class="gold">2027.</span>
+        </h2>
+
+        <p>
+            More science. More artificial intelligence.
+            More programming. More ambitious projects.
+            And plenty of new ideas waiting to be explored.
+        </p>
+
+        <a href="https://tchidley.github.io" class="button primary">
+            Visit My Main Portfolio →
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>
+            Designed & built with curiosity by
+            <span>CHEMMY T</span> · 2026
+        </p>
+    </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
+```
+
+
+
+
+
+
+
