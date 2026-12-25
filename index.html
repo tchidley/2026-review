@@ -492,6 +492,22 @@ footer span {
     }
 }
 </style>
+
+
+
+
+
+
+<style>
+.melt-logo { position: relative; aspect-ratio: 1; cursor: pointer; }
+.melt-logo img, .melt-logo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.melt-logo video { display: none; }
+</style>
+
+
+
+
+
 </head>
 
 <body>
@@ -517,8 +533,22 @@ footer span {
 <!-- HERO -->
 <section class="hero" id="home">
     <div class="hero-content reveal">
-        <img class="hero-logo" src="chemmy-t-logo.png" alt="Official Chemmy T logo">
 
+
+
+        
+        <div class="hero-logo melt-logo" id="meltLogo" title="Click me">
+          <img src="chemmy-t-logo.png" alt="Official Chemmy T logo" id="goldLogo">
+          <video id="meltVideo" muted playsinline preload="auto">
+            <source src="gold-silver-bronze-transparent.webm" type="video/webm">
+          </video>
+        </div>
+
+
+
+
+
+        
         <p class="eyebrow">A Personal Year in Review</p>
 
         <h1>
@@ -883,6 +913,26 @@ document.querySelectorAll('.reveal').forEach(element => {
 });
 </script>
 
+
+
+<script>
+const box = document.getElementById('meltLogo');
+const img = document.getElementById('goldLogo');
+const vid = document.getElementById('meltVideo');
+box.addEventListener('click', () => {
+  img.style.display = 'none';
+  vid.style.display = 'block';
+  vid.currentTime = 0;
+  vid.play();
+});
+vid.addEventListener('ended', () => {
+  vid.style.display = 'none';
+  img.style.display = 'block';
+});
+</script>
+
+
+    
 </body>
 </html>
 ```
